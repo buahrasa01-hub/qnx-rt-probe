@@ -17,7 +17,7 @@ tool reports round-trip latency (p50/p95/p99), jitter (max + p99), and a
 PASS/FAIL verdict against thresholds. If your priority design does not
 hold up under load, the numbers say so.
 
-## Status (20 Nov 2026, M3 done)
+## Status (3 Dec 2026, M4 evidence done; M3 done 20 Nov)
 
 - **Host path: WORKING.** `qrtp bench --host` runs the full measurement
   on Linux (POSIX socketpair transport, same 64-byte ping-pong, same
@@ -105,7 +105,10 @@ are host-calibration placeholders, not guest thresholds), `stats`
 1. SDP install + first `qcc` compile + first QEMU boot (M1) — DONE 20 Nov.
 2. First guest benchmark run + real guest numbers (M2) — DONE 20 Nov.
 3. Load sweep + threshold calibration + codelab completion (M3) — DONE 20 Nov.
-4. Evidence pack + demo video + Devpost submit by 15 Dec daytime WIB.
+4. Evidence pack + demo video (M4) — fresh load sweep re-run 3 Dec 2026:
+   guest p50 flat 22.6–23.1 µs at loads 0–4, clean load-1 re-boot PASS
+   (p50 23.1 / p95 28.5 / p99 39.5 µs); see `docs/LOAD-SWEEP.md`.
+5. Devpost submit by 15 Dec daytime WIB.
 
 ## Requirements
 

@@ -91,3 +91,25 @@ Verification run (20 Nov 2026, after the change, load 1):
 p99 33.5 µs, jitter p99 29.5 µs, verdict PASS against the new
 50/100 µs thresholds. That is the 7th guest run; all 7 pass the
 calibrated thresholds.
+
+## Fresh re-run — 3 Dec 2026 (M4 evidence)
+
+Same script, same flags, busier host (shared VM, other work running
+during the sweep). Guest p50 stayed flat at **22.6–23.1 µs** across
+loads 0/1/2/4 — the priority-shielding result reproduces. Two honest
+blemishes, both host contention, not guest behaviour:
+
+| load | env | p50 (µs) | p95 (µs) | p99 (µs) | jitter p99 (µs) | verdict |
+|------|-----|----------|----------|----------|-----------------|---------|
+| 0 | guest | 22.7 | 38.7 | 58.2 | 74.7 | PASS |
+| 1 | guest | 22.8 | 56.5 | 100.6 | 87.8 | FAIL (p99 0.6 µs over; host busy) |
+| 2 | guest | 22.6 | 26.0 | 40.7 | 31.0 | PASS |
+| 4 | guest | 23.1 | 32.3 | 40.4 | 19.3 | PASS |
+| 4 | host | 35.1 | 51.3 | 2767.4 | 2955.4 | FAIL (host scheduling stall) |
+
+A clean re-boot at load 1 with the host idle immediately after:
+p50 **23.1 µs**, p95 **28.5 µs**, p99 **39.5 µs**, jitter p99
+**21.1 µs**, verdict **PASS** against the guest-calibrated 50/100 µs
+thresholds. Lesson recorded: under TCG, the tail measures the host
+as much as the guest — run the sweep on an idle host, and quote
+p50/p95/p99 together, never p99 alone.
